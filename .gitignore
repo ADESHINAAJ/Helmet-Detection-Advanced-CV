@@ -1,0 +1,27 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights (large)
+*.pt
+*.h5
+*.pkl
+*.joblib
+
+# YOLO cache and runs
+runs/
+yolov5/
+*.cache
