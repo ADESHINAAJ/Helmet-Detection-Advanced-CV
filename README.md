@@ -1,6 +1,6 @@
 # Helmet Detection — Advanced Computer Vision (YOLOv5 + ResNet50)
 
-> **Context:** Second pass at the SafeGuard Corp helmet-compliance problem, this time as an **Advanced Computer Vision** two-stage pipeline rather than a single-model classifier. The [first version](https://github.com/ADESHINAAJ/helmet-detection-cnn) framed helmet detection as a single-stage image classification problem (VGG-16 transfer learning + augmentation on 631 face-crop images). This version reframes it as **object detection followed by classification** — locate the person in the frame with a general-purpose detector, crop to them, and then classify the crop as *with helmet* or *without helmet*. That is a much more realistic model of how a real safety-monitoring system would work in the field: a CCTV frame is a full scene, not a pre-cropped face, so any deployable system has to *find the worker first*. Along the way the study surfaces a genuinely interesting data problem — the "without helmet" images in this dataset are already face crops, which confounds the label with the image domain — and the notebook is explicit about the implication for real-world deployment. I use this project any time the conversation involves two-stage vision pipelines, pretrained detectors, transfer learning, or being honest about dataset-conditioned artefacts.
+> **Context:** Second pass at the SafeGuard Corp helmet-compliance problem, this time as an **Advanced Computer Vision** two-stage pipeline rather than a single-model classifier. The [first version](https://github.com/ADESHINAAJ/helmet-detection-cnn) framed helmet detection as a single-stage image classification problem (VGG-16 transfer learning + augmentation on 631 face-crop images). This version reframes it as **object detection followed by classification** — locate the person in the frame with a general-purpose detector, crop to them, and then classify the crop as *with helmet* or *without helmet*. That is a much more realistic model of how a real safety-monitoring system would work in the field: a CCTV frame is a full scene, not a pre-cropped face, so any deployable system has to *find the worker first*. Along the way the study surfaces a genuinely interesting data problem — the "without helmet" images in this dataset are already face crops, which confounds the label with the image domain — and the notebook is explicit about the implication for real-world deployment.
 
 ---
 
@@ -99,9 +99,3 @@ Minimum versions are listed in `requirements.txt`. YOLOv5s downloads on first ru
 
 - **GitHub:** https://github.com/ADESHINAAJ/helmet-detection-advanced-cv
 - **Companion project (VGG-16 single-stage version):** https://github.com/ADESHINAAJ/helmet-detection-cnn
-
----
-
-## Interview one-liner
-
-> "I built a two-stage computer-vision pipeline for helmet compliance — YOLOv5s (COCO-pretrained) locates workers in a scene, then a ResNet50 + MLP head with data augmentation classifies each crop as helmet / no-helmet. On the validation set the winning model hit 98.5% accuracy, 100% recall, and 98% F1 — on just 65 images, so I treat the number with caution. The most interesting finding of the study was actually a data one: the training dataset's 'without helmet' images are pre-cropped faces, so the detector can't see them, and the notebook is explicit about what a real deployment would have to re-collect before shipping."
